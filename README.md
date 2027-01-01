@@ -21,7 +21,7 @@ fields, using the Kotoshu wasm engine ([`@kotoshu/wasm`](https://www.npmjs.com/p
 
 ## Install (load unpacked)
 
-Requirements: Node 20 or newer (built and tested on Node 26, CI on Node 22).
+Requirements: Node 22 or newer (built and tested on Node 26, CI on Node 22; the smoke test uses the global `WebSocket` to talk to the DevTools protocol).
 
 ```bash
 npm ci
