@@ -35,11 +35,21 @@ npm run build          # builds dist/chromium and dist/firefox
 3. Open the extension's **Options** (extension details → Extension options
    or right-click the toolbar icon) to choose the language and tier.
 
-### Firefox (build path; manual fixture steps)
+### Firefox (build path verified manually; manual fixture steps)
 
-The Firefox target is built from the same source but was not executed by
-the automated test suite in this repository — the automated smoke test runs
-Chromium only (see [Status](#status)). To try it manually:
+The Firefox target is built from the same source; the automated smoke test in
+CI runs Chromium only. The Firefox build was verified manually on Firefox
+162.0.2 with `tests/firefox-check.mjs` (see [Status](#status)): 6/6 checks
+passed against the unpacked `dist/firefox` loaded as a temporary add-on. To
+run that check yourself:
+
+```bash
+npm run build
+npm install --no-save selenium-webdriver geckodriver
+FIREFOX_BIN=/path/to/firefox npm run test:firefox
+```
+
+To try the extension by hand:
 
 1. `npm run build` produces `dist/firefox/`.
 2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…**
@@ -179,11 +189,11 @@ uploads them as a workflow artifact.
 
 ## Status
 
-Executed locally on 2027-01-02 (macOS, Node 26.15.1, Chromium 161 via
-Playwright 1.66.1, headless):
+Executed locally on 2027-01-02 (macOS, Node 26.15.1, headless):
 
 - Unit tests: 19 passing.
-- Playwright smoke test (headless Chromium, unpacked `dist/chromium`):
+- Playwright smoke test (headless Chromium 161 via Playwright 1.66.1,
+  unpacked `dist/chromium`):
   8 passing — textarea check + underline + ranked suggestion click;
   multiple misspellings + second replacement; text `input` underline;
   `contenteditable` CSS Custom Highlight + replacement; personal words;
@@ -194,16 +204,24 @@ Playwright 1.66.1, headless):
 - Semantic tier: the smoke test asserts the popup reports `semantic` tier
   and that `receive` is ranked first for `recieve` through the pack's mini
   model.
+- **Firefox** (manual check, not in CI — the CI image has no Firefox):
+  `tests/firefox-check.mjs` (`npm run test:firefox` after `npm install
+  --no-save selenium-webdriver geckodriver`) installs the unpacked
+  `dist/firefox` as a temporary add-on in a headless Firefox session and
+  asserts the textarea overlay marks and ranked suggestion (`receive` first
+  for `recieve`), the semantic tier active, click-to-replace, the
+  contenteditable CSS Custom Highlight underline, and click-to-replace in
+  contenteditable. Executed on 2027-01-02 with Firefox 162.0.2 (macOS
+  arm64): 6/6 checks passed. The network allowlist assertion runs in the
+  Chromium smoke test only (through the DevTools protocol); Firefox runs
+  the same bundle and code. The unit tests also validate the Firefox
+  manifest (gecko id, minimum version, event-page module background, no
+  `offscreen` permission).
 
-Not executed automatically:
+Not executed here (owner-gated):
 
-- **Firefox**: `dist/firefox` is built, its manifest is validated by the
-  unit tests (gecko id, minimum version, event-page module background, no
-  `offscreen` permission), and the engine runs directly in the Firefox
-  background script because Firefox has no `chrome.offscreen` API. No
-  Firefox binary was available in this environment, so the Firefox build has
-  not been run here — the manual steps above are the documented fixture.
-- **Store listings**: owner-gated; see `store/README.md`.
+- **Store listings**: no submission to the Chrome Web Store or AMO; see
+  `store/README.md`.
 
 ## Limits
 
