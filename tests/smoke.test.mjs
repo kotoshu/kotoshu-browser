@@ -277,6 +277,10 @@ test('input: underlines in a text input', async () => {
 
 test('contenteditable: CSS Custom Highlight underline and replacement', async () => {
   const ce = page.locator('#ce')
+  // Blur the input so its suggestion panel closes before clicking the editable
+  // (with some font metrics the panel sits over the next field).
+  await page.click('h1')
+  await page.waitForFunction(() => !document.getElementById('kotoshu-popup'), null, { timeout: 10000 })
   await ce.click()
   await page.keyboard.type('This has a recieve typo')
   await page.waitForFunction(
