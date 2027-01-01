@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotoshu options</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: #1b1f1d; background: #f6f8f7; }
+    main { max-width: 640px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p.lead { margin: 0 0 24px; color: #4a554f; }
+    fieldset { border: 1px solid #d3dbd7; border-radius: 10px; background: #fff; padding: 16px 18px; margin: 0 0 16px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; }
+    .hint { color: #5b6661; font-size: 12px; margin: 2px 0 0; }
+    select, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 8px; border: 1px solid #b9c4bf; border-radius: 6px; background: #fff; color: inherit; }
+    textarea { min-height: 84px; resize: vertical; }
+    .row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: 1px solid #1f4a3c; background: #1f4a3c; color: #fff; cursor: pointer; }
+    #status { color: #2e6a56; min-height: 1.5em; }
+    footer { color: #5b6661; font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kotoshu options</h1>
+    <p class="lead">Offline proofreading for text fields. Checking runs in the extension's background worker; the text you type is never sent anywhere.</p>
+
+    <form id="options-form">
+      <fieldset>
+        <legend>Checking</legend>
+
+        <label for="language">Language</label>
+        <select id="language" name="language">
+          <option value="auto">Detect automatically</option>
+          <option value="en">English (en)</option>
+          <option value="de">Deutsch (de)</option>
+          <option value="pt">Português (pt)</option>
+          <option value="fr">Français (fr)</option>
+          <option value="es">Español (es)</option>
+          <option value="it">Italiano (it)</option>
+          <option value="nl">Nederlands (nl)</option>
+          <option value="sv">Svenska (sv)</option>
+          <option value="ru">Русский (ru)</option>
+        </select>
+        <p class="hint">Pinned languages use their dictionary directly. Automatic detection uses the lid-176 model (downloaded once from the registry mirror).</p>
+
+        <label for="tier">Suggestion tier</label>
+        <select id="tier" name="tier">
+          <option value="semantic">Semantic (mini tier) — context reranking</option>
+          <option value="dictionary">Dictionary only — no model download</option>
+        </select>
+        <p class="hint">The semantic tier ships inside the language packs for English, German and Portuguese, and is fetched from the registry for languages that carry a mini tier.</p>
+
+        <label for="personal-words">Personal words</label>
+        <textarea id="personal-words" name="personalWords" spellcheck="false" placeholder="One word per line"></textarea>
+        <p class="hint">Words listed here are never flagged on any site.</p>
+
+        <label for="disabled-sites">Disabled sites</label>
+        <textarea id="disabled-sites" name="disabledSites" spellcheck="false" placeholder="example.com&#10;mail.example.org"></textarea>
+        <p class="hint">One hostname per line. A hostname also disables its subdomains. Kotoshu does nothing on a disabled site.</p>
+      </fieldset>
+
+      <div class="row">
+        <button type="submit" id="save">Save</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <footer>
+      Local only: no analytics, no telemetry, no accounts. Network requests are limited to engine artifact downloads from the pinned Kotoshu registry mirrors.
+    </footer>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

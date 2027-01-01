@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kotoshu fixture page</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 24px; }
+    label { display: block; margin: 16px 0 4px; font-weight: 600; }
+    #ta { width: 460px; height: 90px; font: 16px/1.4 Arial, Helvetica, sans-serif; padding: 8px; }
+    #inp { width: 460px; font: 16px/1.4 Arial, Helvetica, sans-serif; padding: 8px; }
+    #ce { width: 460px; min-height: 48px; border: 1px solid #999; padding: 8px; font: 16px/1.4 Arial, Helvetica, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Kotoshu fixture page</h1>
+  <p>This page has no scripts; the content script does all the work.</p>
+
+  <label for="ta">Textarea</label>
+  <textarea id="ta" aria-label="Textarea fixture"></textarea>
+
+  <label for="inp">Input</label>
+  <input id="inp" type="text" aria-label="Input fixture">
+
+  <label for="ce">Contenteditable</label>
+  <div id="ce" contenteditable="true" aria-label="Contenteditable fixture"></div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kotoshu</title>
+  <style>
+    body { font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; width: 280px; margin: 0; padding: 12px; color: #1b1f1d; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    p { margin: 6px 0; }
+    .muted { color: #5b6661; }
+    label { display: flex; align-items: center; gap: 6px; margin: 8px 0; }
+    button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #b9c4bf; background: #f4f7f5; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Kotoshu</h1>
+  <p id="status" class="muted">Engine not loaded yet.</p>
+  <label><input type="checkbox" id="site-toggle"> Disable Kotoshu on this site</label>
+  <p id="site-name" class="muted"></p>
+  <button type="button" id="open-options">Open options</button>
+  <script src="popup.js"></script>
+</body>
+</html>
